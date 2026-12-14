@@ -17,7 +17,12 @@ def gui_xe(bien_so, loai, gio_vao):
 
 
 def xem_bai_xe():
-    pass
+    for xe in bai_xe:
+        print(
+            f"Biển số: {xe['bien_so']} | "
+            f"Loại xe: {xe['loai']} | Giờ vào: {xe['gio_vao']}"
+        )
+    return SUC_CHUA - len(bai_xe)
 
 
 def lay_xe(bien_so, gio_ra):
@@ -29,3 +34,4 @@ if __name__ == "__main__":
     print("Gửi xe hợp lệ:", gui_xe("43A-111.11", "o_to", 7))
     print("Gửi trùng biển số:", gui_xe("43A-111.11", "o_to", 8))
     print("Gửi loại xe sai:", gui_xe("43B-222.22", "xe_dap", 8))
+    print("Số chỗ trống hiện tại:", xem_bai_xe())
