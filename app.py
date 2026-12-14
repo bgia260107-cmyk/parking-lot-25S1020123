@@ -34,3 +34,4 @@ if __name__ == "__main__":
     print("Gửi xe hợp lệ:", gui_xe("43A-111.11", "o_to", 7))
     print("Gửi trùng biển số:", gui_xe("43A-111.11", "o_to", 8))
     print("Gửi loại xe sai:", gui_xe("43B-222.22", "xe_dap", 8))
+    print("Số chỗ trống hiện tại:", xem_bai_xe())
