@@ -26,3 +26,6 @@ def lay_xe(bien_so, gio_ra):
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
+    print("Gửi xe hợp lệ:", gui_xe("43A-111.11", "o_to", 7))
+    print("Gửi trùng biển số:", gui_xe("43A-111.11", "o_to", 8))
+    print("Gửi loại xe sai:", gui_xe("43B-222.22", "xe_dap", 8))
