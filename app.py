@@ -26,12 +26,25 @@ def xem_bai_xe():
 
 
 def lay_xe(bien_so, gio_ra):
-    pass
+    for i, xe in enumerate(bai_xe):
+        if xe["bien_so"] == bien_so:
+            if gio_ra < xe["gio_vao"]:
+                return -1
+            so_gio = gio_ra - xe["gio_vao"]
+            phi = GIA_CO_BAN[xe["loai"]]
+            if so_gio > 2:
+                phi += (so_gio - 2) * PHI_MOI_GIO
+            bai_xe.pop(i)
+            return phi
+    return -1
 
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
-    print("Gửi xe hợp lệ:", gui_xe("43A-111.11", "o_to", 7))
-    print("Gửi trùng biển số:", gui_xe("43A-111.11", "o_to", 8))
-    print("Gửi loại xe sai:", gui_xe("43B-222.22", "xe_dap", 8))
-    print("Số chỗ trống hiện tại:", xem_bai_xe())
+    print("Gửi ô tô lúc 7h:", gui_xe("43A-111.11", "o_to", 7))
+    print("Gửi xe máy lúc 8h:", gui_xe("43C1-555.55", "xe_may", 8))
+    print("Chỗ trống sau gửi:", xem_bai_xe())
+    print("Lấy ô tô lúc 11h:", lay_xe("43A-111.11", 11))
+    print("Lấy xe máy giờ ra < vào:", lay_xe("43C1-555.55", 6))
+    print("Lấy xe không có trong bãi:", lay_xe("99Z-999.99", 10))
+    print("Chỗ trống cuối:", xem_bai_xe())
